@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>待办清单</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="board">
+      <div class="view-switch">
+        <button id="showTodoViewBtn" class="switch-btn active" type="button">待办界面</button>
+        <button id="showHistoryViewBtn" class="switch-btn" type="button">记录界面</button>
+      </div>
+
+      <div id="todoView" class="app-view active">
+        <div id="dateTaskView" class="date-task-view">
+          <div id="dateCarousel" class="date-carousel">
+            <div id="leftDisplay" class="date-slot side"></div>
+            <div id="selectedDateDisplay" class="date-slot center"></div>
+            <div id="nextDateDisplay" class="date-slot side"></div>
+          </div>
+          <div class="date-carousel-actions">
+            <div id="leftActionArea"></div>
+            <div></div>
+            <div id="rightActionArea"></div>
+          </div>
+          <div id="selectedTasks" class="task-list"></div>
+        </div>
+      </div>
+
+      <div id="historyView" class="app-view history-view" aria-hidden="true">
+        <div class="history-columns">
+          <section class="history-section">
+            <div class="history-title">完成单</div>
+            <div id="completedTaskList" class="task-list"></div>
+          </section>
+          <section class="history-section">
+            <div class="history-title">删除单</div>
+            <div id="deletedTaskList" class="task-list"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="creatorPanel" class="creator-panel">
+      <button id="toggleCreateBtn" class="toggle-create-btn" type="button">➕ 添加任务</button>
+      <div id="createMenu" class="create-menu" aria-hidden="true">
+        <div class="add-task-form">
+          <input type="text" id="taskInput" placeholder="输入任务内容...">
+          <input type="date" id="taskDate">
+          <button id="addTaskBtn" type="button">确认添加</button>
+        </div>
+        <div class="batch-task-form">
+          <div class="batch-form-title">批量添加</div>
+          <input type="text" id="batchTaskInput" placeholder="输入任务内容...">
+          <div class="batch-date-row">
+            <input type="date" id="batchStartDate">
+            <span class="range-separator">至</span>
+            <input type="date" id="batchEndDate">
+          </div>
+          <button id="addBatchTaskBtn" type="button">确认批量添加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
