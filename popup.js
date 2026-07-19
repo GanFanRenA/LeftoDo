@@ -427,14 +427,14 @@ function renderBacklogCard(tasks) {
     `;
   }
 
-  const groupedTasks = groupTasksByName(tasks, true);
+  const groupedTasks = groupTasksByName(tasks, false);
   const items = groupedTasks
-    .sort((a, b) => a.date.localeCompare(b.date))
+    .sort((a, b) => a.firstDate.localeCompare(b.firstDate))
     .map((task) => {
       const taskLabel = task.count > 1
         ? `${escapeHtml(task.text)}*${task.count}`
         : escapeHtml(task.text);
-      return `<div class="backlog-item">• ${task.date} ${taskLabel}</div>`;
+      return `<div class="backlog-item">• ${taskLabel}</div>`;
     })
     .join('');
 
@@ -455,12 +455,16 @@ function groupTasksByName(tasks, includeDate) {
     if (existing) {
       existing.count += 1;
       existing.ids.push(task.id);
+      if (task.date < existing.firstDate) {
+        existing.firstDate = task.date;
+      }
       continue;
     }
 
     grouped.set(key, {
       text: task.text,
       date: task.date,
+      firstDate: task.date,
       count: 1,
       ids: [task.id],
       completed: task.completed
@@ -543,7 +547,7 @@ function renderTaskList(containerId, tasks, showDate) {
     return;
   }
 
-  const groupedTasks = groupTasksByName(tasks, showDate);
+  const groupedTasks = groupTasksByName(tasks, showDate && !isBacklogView);
 
   container.innerHTML = groupedTasks.map(task => {
     const taskLabel = task.count > 1
@@ -555,7 +559,7 @@ function renderTaskList(containerId, tasks, showDate) {
     return `
     <div class="task-item ${task.completed ? 'completed' : ''}" data-task-id="${firstId}">
       <span class="task-text">${taskLabel}</span>
-      ${showDate ? `<span class="task-date">📅 ${task.date}</span>` : ''}
+      ${showDate && !isBacklogView ? `<span class="task-date">📅 ${task.date}</span>` : ''}
       <div class="task-actions">
         <button class="toggle-btn" data-id="${firstId}" data-ids="${allIds}" title="完成/撤销">
           ${task.completed ? '↩️' : '✅'}
